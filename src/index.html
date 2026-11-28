@@ -3,15 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Fitness Gym</title>
     <meta
       name="description"
       content="Fitness Gym a maior fabrica de monstro de São Paulo / SP, venha tranforma-se em monstro também."
     />
 
-    <title>Fitness Gym</title>
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#000000"
+      media="(prefers-color-scheme: dark)"
+    />
 
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta name="theme-color" content="#ffffff" />
+    <!-- build:manifest -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <!-- end:build -->
+
+    <link rel="apple-touch-icon" href="./assets/pwa/icons/logo-192.png" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <link rel="canonical" href="https://fitness-gym-pearl.vercel.app/" />
 
     <link
       rel="icon"
@@ -21,15 +38,6 @@
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <!-- <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,700;0,900;1,700&display=swap"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
-    /> -->
 
     <noscript>
       <link
@@ -46,24 +54,12 @@
       crossorigin
     />
 
-    <!-- <link
-      rel="preload"
-      as="image"
-      href="./assets/img/desktop/banner-fitness-gym.webp"
-      imagesrcset="
-    ./assets/img/mobile/banner-fitness-gym.webp 390w,
-    ./assets/img/tablet/banner-fitness-gym.webp 840w,
-    ./assets/img/desktop/banner-fitness-gym.webp 1440w"
-      imagesizes="100vw"
-    /> -->
-
     <!-- build:css:critical -->
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/normalize.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/animations.css" />
     <link rel="stylesheet" href="./css/utils.css" />
-    <link rel="stylesheet" href="./css/gap.css" />
     <link rel="stylesheet" href="./css/fitness-gym-icons.css" />
     <link rel="stylesheet" href="./css/btn.css" />
 
@@ -89,6 +85,9 @@
 
     <link rel="stylesheet" href="./css/scroll/scroll.css" />
     <link rel="stylesheet" href="./css/scroll/scroll-icon.css" />
+
+    <link rel="stylesheet" href="./css/toast/toast.css" />
+    <link rel="stylesheet" href="./css/toast/toast-message.css" />
 
     <link rel="stylesheet" href="./css/infos/infos.css" />
     <link rel="stylesheet" href="./css/infos/infos-box.css" />
@@ -119,6 +118,7 @@
     <link rel="stylesheet" href="./css/gym/gym-price.css" />
 
     <link rel="stylesheet" href="./css/plans/plans.css" />
+    <link rel="stylesheet" href="./css/plans/plans-wrapper.css" />
     <link rel="stylesheet" href="./css/plans/plans-table.css" />
     <link rel="stylesheet" href="./css/plans/plans-header.css" />
     <link rel="stylesheet" href="./css/plans/plans-title.css" />
@@ -151,6 +151,7 @@
     <link rel="stylesheet" href="./css/modality/modality-back.css" />
     <link rel="stylesheet" href="./css/modality/modality-subtitle.css" />
     <link rel="stylesheet" href="./css/modality/modality-list.css" />
+    <link rel="stylesheet" href="./css/modality/modality-item.css" />
     <link rel="stylesheet" href="./css/modality/modality-description.css" />
 
     <link rel="stylesheet" href="./css/footer/footer.css" />
@@ -164,6 +165,46 @@
     <link rel="stylesheet" href="./css/footer/footer-link.css" />
     <link rel="stylesheet" href="./css/footer/footer-copyright.css" />
     <!-- end:build -->
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ExerciseGym",
+        "name": "Fitness Gym",
+        "description": "Projeto de portfólio front-end de uma academia fictícia, desenvolvido com foco em performance, acessibilidade e SEO técnico.",
+        "image": "https://fitness-gym-pearl.vercel.app/assets/svg/logo.svg",
+        "@id": "https://fitness-gym-pearl.vercel.app/",
+        "url": "https://fitness-gym-pearl.vercel.app/",
+        "telephone": "+5511999999999",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenida Paulista, 1000",
+          "addressLocality": "São Paulo",
+          "addressRegion": "SP",
+          "postalCode": "01310-100",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.5505,
+          "longitude": -46.6333
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      }
+    </script>
   </head>
 
   <body>
@@ -192,7 +233,10 @@
           aria-expanded="false"
           aria-controls="header-navigation"
         >
-          <i class="header__icon header__icon--menu icon icon-dumbbell"></i>
+          <i
+            aria-hidden="true"
+            class="header__icon header__icon--menu icon-dumbbell"
+          ></i>
         </button>
 
         <nav
@@ -202,20 +246,20 @@
           data-js="menu-nav"
           data-state="hidden"
         >
-          <a class="header__link" href="#planos">
-            <i class="header__icon icon icon-check-list"></i>
-            Planos
-          </a>
           <a class="header__link" href="#academias">
-            <i class="header__icon icon icon-gym"></i>
+            <i aria-hidden="true" class="header__icon icon-gym"></i>
             Academias
           </a>
+          <a class="header__link" href="#planos">
+            <i aria-hidden="true" class="header__icon icon-check-list"></i>
+            Planos
+          </a>
           <a class="header__link" href="#matricule-se">
-            <i class="header__icon icon icon-add-user"></i>
+            <i aria-hidden="true" class="header__icon icon-add-user"></i>
             Matricule-se
           </a>
           <a class="header__link" href="#modalidades">
-            <i class="header__icon icon icon-belt"></i>
+            <i aria-hidden="true" class="header__icon icon-belt"></i>
             Modalidades
           </a>
         </nav>
@@ -242,29 +286,33 @@
         <picture class="banner__images">
           <img
             src="./assets/img/banner-fitness-gym.jpg"
-            width="560"
-            height="480"
+            width="390"
+            height="642"
             alt="#"
+            aria-hidden="true"
             fetchpriority="high"
             loading="eager"
             decoding="async"
             class="banner__image"
-            data-gulp-cheerio
-            data-sizes="560x480x40;834x560;1920x1280"
+            data-gulp-cheerio="true"
+            data-sizes='[
+              {"width":834,"height":642,"quality":55},
+              {"width":1440}
+            ]'
           />
         </picture>
       </section>
 
       <aside
-        class="infos gap"
+        class="infos"
         aria-label="Números da academia"
         data-has-counters
         data-js="scroll-reveal"
         data-state="hidden"
       >
         <div class="infos__box">
-          <i class="infos__icon icon icon-house"></i>
-          <h2 class="infos__title">Academias</h2>
+          <i aria-hidden="true" class="infos__icon icon-house"></i>
+          <p class="infos__title">Academias</p>
           <span
             class="infos__count"
             data-js="counter"
@@ -275,8 +323,11 @@
         </div>
 
         <div class="infos__box infos__box--alt">
-          <i class="infos__icon infos__icon--alt icon icon-people"></i>
-          <h2 class="infos__title infos__title--alt">Instrutores</h2>
+          <i
+            aria-hidden="true"
+            class="infos__icon infos__icon--alt icon-people"
+          ></i>
+          <p class="infos__title infos__title--alt">Instrutores</p>
           <span
             class="infos__count"
             data-js="counter"
@@ -287,8 +338,8 @@
         </div>
 
         <div class="infos__box">
-          <i class="infos__icon icon icon-medal"></i>
-          <h2 class="infos__title">Prêmios</h2>
+          <i aria-hidden="true" class="infos__icon icon-medal"></i>
+          <p class="infos__title">Prêmios</p>
           <span
             class="infos__count"
             data-js="counter"
@@ -300,12 +351,12 @@
       </aside>
 
       <section class="search">
-        <h2 class="title gap">
+        <h2 class="title title--inner">
           Encontre uma
-          <span class="title--dest title--accessibility">unidade</span> perto de
-          <span class="title--dest title--accessibility">você</span>
+          <span class="title--dest">unidade</span> perto de
+          <span class="title--dest">você</span>
         </h2>
-        <div class="search__field gap">
+        <div class="search__field">
           <form
             method="post"
             action="#"
@@ -332,7 +383,7 @@
                 type="button"
                 aria-label="Buscar uma unidade"
               >
-                <i class="search__icon icon icon-search"></i>
+                <i aria-hidden="true" class="search__icon icon-search"></i>
               </button>
             </fieldset>
           </form>
@@ -341,7 +392,7 @@
 
       <section
         id="academias"
-        class="gym gap"
+        class="gym"
         data-js="scroll-reveal"
         data-state="hidden"
       >
@@ -356,113 +407,143 @@
                 width="390"
                 height="260"
                 alt=""
+                aria-hidden="true"
                 class="gym__image"
                 data-gulp-cheerio
-                data-sizes="390x260x40"
+                data-sizes='[
+                  {"width":390,"height":260,"quality":40}
+                ]'
               />
             </picture>
 
             <div class="gym__content">
-              <h3 class="gym__title">Praça do Forró</h3>
-              <p class="gym__text">
-                Praça Padre Aleixo Monteiro Mafra, 19 - São Miguel Paulista, São
-                Paulo - SP
-              </p>
-              <ul class="gym__plans">
-                <li class="gym__item">
-                  <h4 class="gym__plan">Fit</h4>
-                  <span class="gym__price">
-                    <span class="gym__price gym__price--alt">R$</span>
-                    9,90
-                  </span>
-                </li>
-                <li class="gym__item">
-                  <h4 class="gym__plan">Body</h4>
-                  <span class="gym__price">
-                    <span class="gym__price gym__price--alt">R$</span>
-                    99,90
-                  </span>
-                </li>
-              </ul>
-              <a href="#planos" class="btn btn--academia"> Assinar Plano! </a>
+              <div>
+                <h3 class="gym__title">Praça do Forró</h3>
+                <p class="gym__text">
+                  Praça Padre Aleixo Monteiro Mafra, 19 - São Miguel Paulista,
+                  São Paulo - SP
+                </p>
+              </div>
+              <div>
+                <ul class="gym__plans">
+                  <li class="gym__item">
+                    <span class="gym__plan">Fit</span>
+                    <span class="gym__price">
+                      <span class="gym__price gym__price--alt">R$</span>
+                      89,90
+                    </span>
+                  </li>
+                  <li class="gym__item">
+                    <span class="gym__plan">Body</span>
+                    <span class="gym__price">
+                      <span class="gym__price gym__price--alt">R$</span>
+                      129,90
+                    </span>
+                  </li>
+                </ul>
+                <a
+                  aria-label="Assinar plano na unidade Praça do Forró"
+                  href="#planos"
+                  class="btn btn--gym"
+                >
+                  Assinar Plano!
+                </a>
+              </div>
             </div>
           </article>
 
           <article class="gym__card">
             <picture>
               <img
-                src="./assets/img/academia-1.jpg"
+                src="./assets/img/academia-2.jpg"
                 loading="lazy"
                 width="390"
                 height="260"
                 alt=""
+                aria-hidden="true"
                 class="gym__image"
                 data-gulp-cheerio
-                data-sizes="390x260x40"
+                data-sizes='[
+                  {"width":390, "height":260,"quality":40}
+                ]'
               />
             </picture>
             <div class="gym__content">
-              <h3 class="gym__title">Praça do Forró</h3>
-              <p class="gym__text">
-                Praça Padre Aleixo Monteiro Mafra, 19 - São Miguel Paulista, São
-                Paulo - SP
-              </p>
-              <ul class="gym__plans">
-                <li class="gym__item">
-                  <h4 class="gym__plan">Fit</h4>
-                  <span class="gym__price">
-                    <span class="gym__price gym__price--alt">R$</span>
-                    9,90
-                  </span>
-                </li>
-                <li class="gym__item">
-                  <h4 class="gym__plan">Body</h4>
-                  <span class="gym__price">
-                    <span class="gym__price gym__price--alt">R$</span>
-                    99,90
-                  </span>
-                </li>
-              </ul>
-              <a href="#planos" class="btn btn--academia"> Assinar Plano! </a>
+              <div>
+                <h3 class="gym__title">Penha</h3>
+                <p class="gym__text">
+                  Rua Dr. João Ribeiro, 304 - Penha de França, São Paulo - SP
+                </p>
+              </div>
+              <div>
+                <ul class="gym__plans">
+                  <li class="gym__item">
+                    <span class="gym__plan">Fit</span>
+                    <span class="gym__price">
+                      <span class="gym__price gym__price--alt">R$</span>
+                      89,90
+                    </span>
+                  </li>
+                  <li class="gym__item">
+                    <span class="gym__plan">Body</span>
+                    <span class="gym__price">
+                      <span class="gym__price gym__price--alt">R$</span>
+                      129,90
+                    </span>
+                  </li>
+                </ul>
+                <a
+                  aria-label="Assinar plano na unidade Penha"
+                  href="#planos"
+                  class="btn btn--gym"
+                >
+                  Assinar Plano!
+                </a>
+              </div>
             </div>
           </article>
 
           <article class="gym__card">
             <picture>
               <img
-                src="./assets/img/academia-1.jpg"
+                src="./assets/img/academia-3.jpg"
                 loading="lazy"
                 width="390"
                 height="260"
                 alt=""
+                aria-hidden="true"
                 class="gym__image"
                 data-gulp-cheerio
-                data-sizes="390x260x40"
+                data-sizes='[
+                  {"width":390, "height":260,"quality":40}
+                ]'
               />
             </picture>
             <div class="gym__content">
-              <h3 class="gym__title">Praça do Forró</h3>
-              <p class="gym__text">
-                Praça Padre Aleixo Monteiro Mafra, 19 - São Miguel Paulista, São
-                Paulo - SP
-              </p>
-              <ul class="gym__plans">
-                <li class="gym__item">
-                  <h4 class="gym__plan">Fit</h4>
-                  <span class="gym__price">
-                    <span class="gym__price gym__price--alt">R$</span>
-                    9,90
-                  </span>
-                </li>
-                <li class="gym__item">
-                  <h4 class="gym__plan">Body</h4>
-                  <span class="gym__price">
-                    <span class="gym__price gym__price--alt">R$</span>
-                    99,90
-                  </span>
-                </li>
-              </ul>
-              <a href="#planos" class="btn btn--academia"> Assinar Plano! </a>
+              <div>
+                <h3 class="gym__title">Tatuapé</h3>
+                <p class="gym__text">
+                  Rua Tuiuti, 2500 - Tatuapé, São Paulo - SP
+                </p>
+              </div>
+              <div>
+                <ul class="gym__plans">
+                  <li class="gym__item">
+                    <span class="gym__plan">Body</span>
+                    <span class="gym__price">
+                      <span class="gym__price gym__price--alt">R$</span>
+                      129,90
+                    </span>
+                  </li>
+                </ul>
+                <a
+                  aria-label="Assinar plano na unidade Tatuapé"
+                  href="#planos"
+                  class="btn btn--gym"
+                >
+                  Assinar Plano!
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -470,122 +551,169 @@
 
       <section
         id="planos"
-        class="plans gap"
+        class="plans"
         data-js="scroll-reveal"
         data-state="hidden"
       >
-        <h2 class="title">
+        <h2 class="title title--inner">
           Conheça nossos <span class="title--dest">planos</span> e suas
           <span class="title--dest">vantagens</span>
         </h2>
 
-        <table class="plans__table" data-js="plans-table">
-          <thead>
-            <tr>
-              <th class="sr-only">Vantagens do Plano</th>
-              <th class="plans__header" data-js="plans-tab">
-                <h3 class="plans__title">Fit</h3>
-                <p class="plans__text">
-                  Começe hoje mesmo a ter uma visa saudavel
-                </p>
-              </th>
-              <th class="plans__header" data-js="plans-tab">
-                <h3 class="plans__title">Body</h3>
-                <p class="plans__text">O plano mais completo que existe</p>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="plans__row">
-              <td class="plans__cell">
-                <span class="plans__alignment">
-                  <i class="plans__icon icon icon-biceps"></i>
-                  Musculação
-                </span>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-            </tr>
-            <tr class="plans__row">
-              <td class="plans__cell">
-                <span class="plans__alignment">
-                  <i class="plans__icon icon icon-dance"></i>
-                  Fitdance
-                </span>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-            </tr>
-            <tr class="plans__row">
-              <td class="plans__cell">
-                <span class="plans__alignment">
-                  <i class="plans__icon icon icon-pilates"></i>
-                  Pilates
-                </span>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-            </tr>
-            <tr class="plans__row">
-              <td class="plans__cell">
-                <span class="plans__alignment">
-                  <i class="plans__icon icon icon-lungs"></i>
-                  Cardio
-                </span>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-close"></i>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-            </tr>
-            <tr class="plans__row">
-              <td class="plans__cell">
-                <span class="plans__alignment">
-                  <i class="plans__icon icon icon-infinity"></i>
-                  Acesso ilimitado a todas as unidades
-                </span>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-close"></i>
-              </td>
-              <td class="plans__cell">
-                <i class="plans__icon planos__icon--check icon icon-check"></i>
-              </td>
-            </tr>
-            <tr class="plans__row">
-              <td class="plans__cell planos__cell--description">
-                Qui quia nemo sed dolores nesciunt qui placeat voluptatem a
-                maiores Quis!
-              </td>
-              <td class="plans__cell planos__cell--price">
-                <span class="plans__cell--accent">R$</span> 9,90
-              </td>
-              <td class="plans__cell planos__cell--price">
-                <span class="plans__cell--accent">R$</span> 99,90
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <button class="btn btn--planos" type="button">Escolher Plano!</button>
+        <div
+          class="plans__wrapper"
+          tabindex="0"
+          role="region"
+          aria-labelledby="planos-título"
+        >
+          <table class="plans__table" data-js="plans-table">
+            <thead>
+              <tr>
+                <th scope="col" class="sr-only">Vantagens do Plano</th>
+                <th scope="col" class="plans__header" data-js="plans-tab">
+                  <strong class="plans__title">Fit</strong>
+                  <p class="plans__text">
+                    Comece hoje mesmo a ter uma vida saudável
+                  </p>
+                </th>
+                <th scope="col" class="plans__header" data-js="plans-tab">
+                  <strong class="plans__title">Body</strong>
+                  <p class="plans__text">O plano mais completo que existe</p>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="plans__row">
+                <th scope="row" class="plans__cell">
+                  <span class="plans__alignment">
+                    <i aria-hidden="true" class="plans__icon icon-biceps"></i>
+                    Musculação
+                  </span>
+                </th>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+              </tr>
+              <tr class="plans__row">
+                <th scope="row" class="plans__cell">
+                  <span class="plans__alignment">
+                    <i aria-hidden="true" class="plans__icon icon-dance"></i>
+                    Fitdance
+                  </span>
+                </th>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+              </tr>
+              <tr class="plans__row">
+                <th scope="row" class="plans__cell">
+                  <span class="plans__alignment">
+                    <i aria-hidden="true" class="plans__icon icon-pilates"></i>
+                    Pilates
+                  </span>
+                </th>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+              </tr>
+              <tr class="plans__row">
+                <th scope="row" class="plans__cell">
+                  <span class="plans__alignment">
+                    <i aria-hidden="true" class="plans__icon icon-lungs"></i>
+                    Cardio
+                  </span>
+                </th>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Não Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-close"
+                  ></i>
+                </td>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+              </tr>
+              <tr class="plans__row">
+                <th scope="row" class="plans__cell">
+                  <span class="plans__alignment">
+                    <i aria-hidden="true" class="plans__icon icon-infinity"></i>
+                    Acesso ilimitado a todas as unidades
+                  </span>
+                </th>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Não Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-close"
+                  ></i>
+                </td>
+                <td class="plans__cell" data-js="plans-tab">
+                  <i
+                    aria-label="Incluso"
+                    role="img"
+                    class="plans__icon planos__icon--check icon-check"
+                  ></i>
+                </td>
+              </tr>
+              <tr class="plans__row">
+                <th scope="row" class="plans__cell planos__cell--description">
+                  Valores mensais válidos para adesão ao plano anual com
+                  pagamento via recorrência no cartão de crédito.
+                </th>
+                <td class="plans__cell planos__cell--price" data-js="plans-tab">
+                  <span class="plans__cell--accent">R$</span> 89,90
+                </td>
+                <td class="plans__cell planos__cell--price" data-js="plans-tab">
+                  <span class="plans__cell--accent">R$</span> 129,90
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn--plans" type="button">Escolher Plano!</button>
       </section>
 
-      <aside
+      <section
         id="matricule-se"
-        class="newsletter gap"
+        class="newsletter"
         aria-label="Cadastro e novidades"
       >
         <div
@@ -594,24 +722,26 @@
           data-state="hidden"
         >
           <div class="newsletter__content">
-            <h3 class="newsletter__title">
+            <h2 class="newsletter__title">
               Torne-se um
               <span class="newsletter__title--highlight">Bodybuilder</span>
-            </h3>
+            </h2>
             <p class="newsletter__text">
-              Qui quia nemo sed dolores nesciunt qui placeat voluptatem a
-              maiores Quis!
+              Não aceite menos que a elite. Sua jornada para o corpo dos sonhos
+              começa aqui.
             </p>
 
             <ul class="newsletter__list">
-              <li class="newsletter__item">Lorem Impsum</li>
-              <li class="newsletter__item">Lorem Impsum</li>
-              <li class="newsletter__item">Lorem Impsum</li>
-              <li class="newsletter__item">Lorem Impsum</li>
+              <li class="newsletter__item">Equipamentos Technogym</li>
+              <li class="newsletter__item">
+                Anilhas e halteres de alta precisão
+              </li>
+              <li class="newsletter__item">Ambiente climatizado</li>
+              <li class="newsletter__item">Atendimento especializado</li>
             </ul>
           </div>
 
-          <form method="post" class="newsletter__form" action="#">
+          <form method="post" class="newsletter__form" action="/">
             <fieldset class="newsletter__fields">
               <input
                 id="newsletter-name"
@@ -627,15 +757,17 @@
                 placeholder="E-mail:"
                 type="email"
               />
-              <button class="btn btn--formulario">Fazer Cadastro!</button>
+              <button type="button" class="btn btn--form">
+                Fazer Cadastro!
+              </button>
             </fieldset>
           </form>
         </div>
-      </aside>
+      </section>
 
       <section
         id="modalidades"
-        class="modality gap"
+        class="modality"
         data-js="scroll-reveal"
         data-state="hidden"
       >
@@ -661,9 +793,12 @@
                   width="390"
                   height="260"
                   alt=""
+                  aria-hidden="true"
                   class="modality__image"
                   data-gulp-cheerio
-                  data-sizes="390x260"
+                  data-sizes='[
+                  {"width":390, "height":260}
+                ]'
                 />
               </picture>
               <div class="modality__front">
@@ -671,15 +806,21 @@
               </div>
 
               <div class="modality__back">
-                <h4 class="modality__subtitle">Lorem Impsum</h4>
+                <h4 class="modality__subtitle">Musculação Elite</h4>
                 <ul class="modality__list">
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
+                  <li class="modality__item">
+                    Equipamentos Technogym de última geração.
+                  </li>
+                  <li class="modality__item">
+                    Área de pesos livres com halteres até 60kg.
+                  </li>
+                  <li class="modality__item">
+                    Suporte de treinadores focados em hipertrofia.
+                  </li>
                 </ul>
                 <p class="modality__description">
-                  Qui quia nemo sed dolores nesciunt qui placeat voluptatem a
-                  maiores Quis!
+                  Treine com a melhor biomecânica do mercado para garantir
+                  resultados máximos com segurança.
                 </p>
               </div>
             </div>
@@ -700,24 +841,33 @@
                     width="390"
                     height="260"
                     alt=""
+                    aria-hidden="true"
                     class="modality__image"
                     data-gulp-cheerio
-                    data-sizes="390x260"
+                    data-sizes='[
+                      {"width":390, "height":260}
+                    ]'
                   />
                 </picture>
                 <h3 class="modality__title">Fitdance</h3>
               </div>
 
               <div class="modality__back">
-                <h4 class="modality__subtitle">Lorem Impsum</h4>
+                <h4 class="modality__subtitle">Ritmos e Fitdance</h4>
                 <ul class="modality__list">
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
+                  <li class="modality__item">
+                    Aulas dinâmicas com os hits do momento.
+                  </li>
+                  <li class="modality__item">
+                    Alta queima calórica de forma divertida.
+                  </li>
+                  <li class="modality__item">
+                    Melhora da coordenação e condicionamento.
+                  </li>
                 </ul>
                 <p class="modality__description">
-                  Qui quia nemo sed dolores nesciunt qui placeat voluptatem a
-                  maiores Quis!
+                  Transforme seu cardio em uma festa e queime centenas de
+                  calorias sem perceber o tempo passar.
                 </p>
               </div>
             </div>
@@ -738,24 +888,33 @@
                     width="390"
                     height="260"
                     alt=""
+                    aria-hidden="true"
                     class="modality__image"
                     data-gulp-cheerio
-                    data-sizes="390x260"
+                    data-sizes='[
+                      {"width":390, "height":260}
+                    ]'
                   />
                 </picture>
                 <h3 class="modality__title">Pilates</h3>
               </div>
 
               <div class="modality__back">
-                <h4 class="modality__subtitle">Lorem Impsum</h4>
+                <h4 class="modality__subtitle">Pilates Studio</h4>
                 <ul class="modality__list">
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
+                  <li class="modality__item">
+                    Foco em fortalecimento do core e postura.
+                  </li>
+                  <li class="modality__item">
+                    Aumento da flexibilidade e consciência corporal.
+                  </li>
+                  <li class="modality__item">
+                    Alívio de dores musculares e redução de estresse.
+                  </li>
                 </ul>
                 <p class="modality__description">
-                  Qui quia nemo sed dolores nesciunt qui placeat voluptatem a
-                  maiores Quis!
+                  A conexão perfeita entre corpo e mente para um físico
+                  resiliente e uma postura impecável.
                 </p>
               </div>
             </div>
@@ -776,24 +935,33 @@
                     width="390"
                     height="260"
                     alt=""
+                    aria-hidden="true"
                     class="modality__image"
                     data-gulp-cheerio
-                    data-sizes="390x260"
+                    data-sizes='[
+                      {"width":390, "height":260}
+                    ]'
                   />
                 </picture>
                 <h3 class="modality__title">Cardio</h3>
               </div>
 
               <div class="modality__back">
-                <h4 class="modality__subtitle">Lorem Impsum</h4>
+                <h4 class="modality__subtitle">Cardio High-Performance</h4>
                 <ul class="modality__list">
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
-                  <li>Lorem Impsum</li>
+                  <li class="modality__item">
+                    Esteiras e bikes com telas de entretenimento.
+                  </li>
+                  <li class="modality__item">
+                    Monitoramento cardíaco em tempo real.
+                  </li>
+                  <li class="modality__item">
+                    Protocolos de queima de gordura otimizada.
+                  </li>
                 </ul>
                 <p class="modality__description">
-                  Qui quia nemo sed dolores nesciunt qui placeat voluptatem a
-                  maiores Quis!
+                  Acelere seu metabolismo e conquiste a resistência de um atleta
+                  em nosso espaço exclusivo.
                 </p>
               </div>
             </div>
@@ -808,49 +976,62 @@
         data-js="scroll-top"
         data-state="hidden"
       >
-        <i class="scroll__icon icon icon-arrow"></i>
+        <i aria-hidden="true" class="scroll__icon icon-arrow"></i>
       </button>
+
+      <div class="toast" data-js="toast-pwa" data-state="hidden">
+        <span class="toast__message">Nova versão disponível</span>
+        <button class="btn btn--gym" data-js="toast-pwa-button">
+          Atualizar página!
+        </button>
+      </div>
     </main>
 
-    <footer class="footer gap">
+    <footer class="footer">
       <div class="footer__wrapper" data-js="scroll-reveal" data-state="hidden">
         <img
           class="footer__image"
           src="./assets/svg/logos/logo.svg"
-          alt="Logo Fitness Gym"
+          alt="Logo Fitness Gym rodapé"
           width="352"
           height="218"
         />
 
         <div class="footer__sections">
           <div class="footer__section">
-            <h3 class="footer__title">Links</h3>
-            <nav aria-label="Links do rodapé">
+            <p class="footer__title">Links</p>
+            <nav aria-label="Links rápidos do rodapé">
               <ul class="footer__items">
                 <li>
                   <a href="#academias" class="footer__link">
-                    <i class="footer__icon icon icon-gym"></i>
+                    <i aria-hidden="true" class="footer__icon icon-gym"></i>
                     Academias
                   </a>
                 </li>
 
                 <li>
                   <a href="#planos" class="footer__link">
-                    <i class="footer__icon icon icon-check-list"></i>
+                    <i
+                      aria-hidden="true"
+                      class="footer__icon icon-check-list"
+                    ></i>
                     Planos
                   </a>
                 </li>
 
                 <li>
                   <a href="#matricule-se" class="footer__link">
-                    <i class="footer__icon icon icon-add-user"></i>
+                    <i
+                      aria-hidden="true"
+                      class="footer__icon icon-add-user"
+                    ></i>
                     Matricule-se
                   </a>
                 </li>
 
                 <li>
                   <a href="#modalidades" class="footer__link">
-                    <i class="footer__icon icon icon-belt"></i>
+                    <i aria-hidden="true" class="footer__icon icon-belt"></i>
                     Modalidades
                   </a>
                 </li>
@@ -859,29 +1040,41 @@
           </div>
 
           <div class="footer__section">
-            <h3 class="footer__title">Sociais</h3>
-            <div class="footer__items">
-              <a href="" class="footer__link">
-                <i class="footer__icon icon icon-instagram"></i>
+            <p class="footer__title">Sociais</p>
+            <nav aria-label="Nossas redes sociais" class="footer__items">
+              <a
+                href="#footer__instagram"
+                id="footer__instagram"
+                class="footer__link"
+              >
+                <i aria-hidden="true" class="footer__icon icon-instagram"></i>
                 Instagram
               </a>
-              <a href="" class="footer__link">
-                <i class="footer__icon icon icon-tik-tok"></i>
+              <a
+                href="#footer__tiktok"
+                id="footer__tiktok"
+                class="footer__link"
+              >
+                <i aria-hidden="true" class="footer__icon icon-tik-tok"></i>
                 Tiktok
               </a>
-            </div>
+            </nav>
           </div>
 
           <address class="footer__section footer__section--contact">
-            <h3 class="footer__title">Contato</h3>
+            <p class="footer__title">Contato</p>
             <div class="footer__items">
-              <a href="" class="footer__link">
-                <i class="footer__icon icon icon-whatsapp"></i>
-                (XX) X XXXX-XXXX
+              <a
+                href="#footer__whatsapp"
+                id="footer__whatsapp"
+                class="footer__link"
+              >
+                <i aria-hidden="true" class="footer__icon icon-whatsapp"></i>
+                (11) 9 8765-4321
               </a>
-              <a href="" class="footer__link">
-                <i class="footer__icon icon icon-message"></i>
-                academia@academia.com
+              <a href="#footer__email" id="footer__email" class="footer__link">
+                <i aria-hidden="true" class="footer__icon icon-message"></i>
+                contato@fitnessgym.com.br
               </a>
             </div>
           </address>
@@ -890,8 +1083,8 @@
 
       <div class="footer__copyright">
         <p>
-          Qui quia nemo sed dolores nesciunt qui placeat voluptatem a maiores
-          Quis!
+          © <span data-js="current-year"></span> Fitness Gym. Todos os direitos
+          reservados. Desenvolvido por Felipe De Andrade.
         </p>
       </div>
     </footer>
